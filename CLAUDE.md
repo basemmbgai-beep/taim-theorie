@@ -8,3 +8,9 @@ The owner does not want to do anything by hand in this project. Claude does the 
 - Reply to the owner in Arabic (Levantine), short and clear.
 
 القاعدة باختصار: صاحب المشروع ما بدو يشتغل يدوي أبداً. Claude بيعمل التعديل وبيجربه وبيرفعه بنفسه على `main` وبيتأكد إن البناء والنشر صار لحاله.
+
+## "ارفع الملف" = this repository only
+
+When the owner says "ارفع الملف" (upload the file) or similar, it means: take this project's program file(s), i.e. the latest version they attached or that was just edited, and push it to `main` of **this repository only**, the one the session is working in. Never change or push to any other repository unless the owner names it explicitly.
+
+لما صاحب المشروع يقول «ارفع الملف»: ارفع ملف البرنامج تبع هالمستودع بس على `main`، وما تلمس أي مستودع تاني إلا إذا سمّاه.

@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'nl.taxiquiz.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "nl.taxiquiz.app"
+        minSdk 21
+        targetSdk 34
+        versionCode 21
+        versionName "1.001"
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'androidx.core:core:1.13.1'
+}

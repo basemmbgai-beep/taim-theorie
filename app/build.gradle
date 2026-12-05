@@ -7,7 +7,18 @@ android {
         minSdk 21
         targetSdk 34
         versionCode 24
-        versionName "1.004"
+        versionName "1.003"
+    }
+    // a fixed signing key committed at app/debug.keystore, used for every build (local and CI) so
+    // every release is signed identically and installs as an UPDATE over the previous one, instead
+    // of each CI run generating its own random throwaway debug key (which forces an uninstall first).
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
     }
     buildTypes {
         release { minifyEnabled false; signingConfig signingConfigs.debug }

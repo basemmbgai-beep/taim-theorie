@@ -6,8 +6,8 @@ android {
         applicationId "nl.taxiquiz.app"
         minSdk 21
         targetSdk 34
-        versionCode 22
-        versionName "1.002"
+        versionCode 23
+        versionName "1.003"
     }
     buildTypes {
         release { minifyEnabled false; signingConfig signingConfigs.debug }

@@ -7,20 +7,20 @@
 <style>
 /* Layout: one narrow column, app-like screens (home → quiz → report, plus admin list → editor); taxi-yellow on dark asphalt grey */
 :root{
-  --bg:#f3f3f0; --surface:#ffffff; --ink:#1c1d1f; --muted:#5f6268; --line:#dcdcd6; --field:#fafaf7;
-  --taxi:#f6c400; --taxi-ink:#1c1d1f; --road:#2b2d31;
+  --bg:#eef5fd; --surface:#ffffff; --ink:#0a2444; --muted:#4d6585; --line:#cfdcee; --field:#f6faff;
+  --taxi:#0588f0; --taxi-ink:#ffffff; --road:#0d3159;
   --ok:#1d8a4e; --ok-bg:#e3f4ea; --bad:#c4372f; --bad-bg:#fbe6e4; --sel:#1f5fbf; --sel-bg:#e6eefb;
   --f-ar:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
   --f-nl:"Inter",system-ui,"Segoe UI",Roboto,sans-serif;
   --f-disp:"Archivo","Inter",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141518; --surface:#1e2024; --ink:#ecebe6; --muted:#a2a5ab; --line:#33363c; --field:#17181b;
-  --taxi:#f6c400; --taxi-ink:#141518; --road:#2b2d31;
+  --bg:#0a1628; --surface:#11223a; --ink:#ecebe6; --muted:#97adc8; --line:#264462; --field:#0d1b30;
+  --taxi:#0588f0; --taxi-ink:#ffffff; --road:#0d3159;
   --ok:#4cc985; --ok-bg:#16301f; --bad:#ff7a70; --bad-bg:#3a1c1a; --sel:#7fb0ff; --sel-bg:#1a2a44; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#141518; --surface:#1e2024; --ink:#ecebe6; --muted:#a2a5ab; --line:#33363c; --field:#17181b;
-  --taxi:#f6c400; --taxi-ink:#141518; --road:#2b2d31;
+  --bg:#0a1628; --surface:#11223a; --ink:#ecebe6; --muted:#97adc8; --line:#264462; --field:#0d1b30;
+  --taxi:#0588f0; --taxi-ink:#ffffff; --road:#0d3159;
   --ok:#4cc985; --ok-bg:#16301f; --bad:#ff7a70; --bad-bg:#3a1c1a; --sel:#7fb0ff; --sel-bg:#1a2a44; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{background:var(--bg);color:var(--ink)}
@@ -402,7 +402,7 @@ html[dir=ltr] .langopt{text-align:left}
 .langopt.check small{margin-inline-start:auto}
 .langprev{text-align:center;color:var(--muted);font-size:14px;padding:4px}
 
-:root{--qbg:#2b2d31;--qfg:#ffffff;--optbg:#ffffff;--optb:#bfc0b8;--optfg:#16171a}
+:root{--qbg:#0d3159;--qfg:#ffffff;--optbg:#ffffff;--optb:#bfc0b8;--optfg:#16171a}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--qbg:#33363d;--qfg:#ffffff;--optbg:#24272c;--optb:#555a63;--optfg:#f3f3f0}}
 :root[data-theme="dark"]{--qbg:#33363d;--qfg:#ffffff;--optbg:#24272c;--optb:#555a63;--optfg:#f3f3f0}
 .qbox{background:var(--qbg);color:var(--qfg);border-radius:12px;padding:14px 16px;border-inline-start:6px solid var(--taxi)}
@@ -433,7 +433,7 @@ html[data-lang=nlar] .opt .tx .L-ar{font-weight:500;font-size:16.5px}
 .gemrulesbox b{font-family:var(--f-disp)}.gemrulesbox li.gift{font-weight:600}
 .gemrulesbox .wish{margin:10px 0 0;text-align:center;font-weight:700;color:#1fa39e}
 .gemnote{background:color-mix(in srgb,#2fc6c0 12%,var(--surface));border-radius:12px;padding:12px;text-align:center;margin-top:12px}
-.giftwin{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px;margin-top:14px;background:linear-gradient(135deg,#f6c400,#ffd94a);color:#1c1d1f}
+.giftwin{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px;margin-top:14px;background:linear-gradient(135deg,#0588f0,#4aa8f5);color:#fff}
 .giftwin b{display:block;font-size:17px}.giftwin span{display:block;font-size:13px}
 .gemwin.muted{border-color:var(--line);background:var(--surface)}
 .sheetin{max-height:88vh;overflow:auto}
@@ -507,7 +507,7 @@ input[type=range]{accent-color:var(--taxi);width:140px}
 @keyframes pop{0%{transform:translateY(2px) scale(.98)}55%{transform:translateY(-1px) scale(1.015)}100%{transform:translateY(0) scale(1)}}
 @keyframes kPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes shine{from{background-position:-160% 0}to{background-position:260% 0}}
-@keyframes softPulse{0%,100%{box-shadow:0 4px 0 #9a7a00,0 0 0 0 #f6c40055}50%{box-shadow:0 4px 0 #9a7a00,0 0 0 8px #f6c40000}}
+@keyframes softPulse{0%,100%{box-shadow:0 4px 0 #0366b8,0 0 0 0 #0588f055}50%{box-shadow:0 4px 0 #0366b8,0 0 0 8px #0588f000}}
 #app>.wrap,#app>.bar+.wrap,#app .wrap{animation:inUp .35s var(--ease) both}
 .sheet{animation:inFade .2s ease both}.sheet .sheetin{animation:sheetUp .32s var(--ease) both}
 .toast{animation:inUp .25s var(--ease) both}
@@ -531,12 +531,12 @@ input[type=range]{accent-color:var(--taxi);width:140px}
 .ri{animation:inUp .35s var(--ease) both}
 /* clear back button */
 .bar .iconbtn#back,.bar .iconbtn.backbtn{background:var(--taxi);color:var(--taxi-ink);border:0;font-weight:800;font-size:15px;padding:8px 14px 8px 12px;border-radius:10px;
-  display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #9a7a00}
+  display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 #0366b8}
 .bar .iconbtn#back::before,.bar .iconbtn.backbtn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4l8 8-8 8' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 4l8 8-8 8' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 html[dir=ltr] .bar .iconbtn#back::before,html[dir=ltr] .bar .iconbtn.backbtn::before{transform:scaleX(-1)}
-.bar .iconbtn#back:active{box-shadow:0 1px 0 #9a7a00}
+.bar .iconbtn#back:active{box-shadow:0 1px 0 #0366b8}
 /* language + theme buttons */
 .topctl .iconbtn{background:#3a3d43;border:1px solid #5a5e66;color:#fff;border-radius:10px;padding:7px 10px;font-size:13px;font-weight:800;box-shadow:0 2px 0 #15161a}
 .topctl .langbtn{gap:6px}
@@ -549,10 +549,10 @@ html[dir=ltr] .bar .iconbtn#back::before,html[dir=ltr] .bar .iconbtn.backbtn::be
 .charopt img{width:64px;height:64px;border-radius:50%;display:block;object-fit:cover;background:#fff;box-shadow:0 3px 8px #0002}
 .charopt span{font-size:12px;font-weight:700;font-family:var(--f-nl)}
 .charopt:hover{transform:translateY(-2px)}.charopt.on{border-color:var(--taxi);background:color-mix(in srgb,var(--taxi) 18%,var(--field))}
-img.av,img.bigav{background:#2b2d31}
+img.av,img.bigav{background:#0d3159}
 
 /* hub + login */
-.hub{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#3a3d44 0%,var(--road) 60%);padding:56px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));position:relative;color:#f3f3f0}
+.hub{min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#17467a 0%,var(--road) 60%);padding:56px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));position:relative;color:#f3f3f0}
 .hubhead{max-width:900px;margin:0 auto 18px;display:flex;align-items:center;gap:14px;animation:inUp .4s var(--ease) both}
 .hubhead img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 18px #0006}
 .hubhead h1{margin:0;color:var(--taxi);font-size:28px;line-height:1.2}.hubhead p{margin:2px 0 0;color:#c9cbd0}
@@ -570,7 +570,7 @@ img.av,img.bigav{background:#2b2d31}
 .lic.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .hubnote{text-align:center;color:#a2a5ab;margin-top:20px}.hubnote a{color:var(--taxi)}
-.auth2{gap:18px;background:radial-gradient(120% 60% at 50% 0%,#3a3d44 0%,var(--road) 60%)}
+.auth2{gap:18px;background:radial-gradient(120% 60% at 50% 0%,#17467a 0%,var(--road) 60%)}
 .auth2 .biglogo{width:min(70vw,320px);animation:inUp .45s var(--ease) both}
 .licchip{position:absolute;top:14px;right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:7px;background:#ffffff1c;border:1px solid #ffffff38;color:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:13px}
 .licchip-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--taxi);color:#1c1d1f;flex:none}.licchip-ic svg{width:13px;height:13px}
@@ -578,7 +578,7 @@ img.av,img.bigav{background:#2b2d31}
 .authcard{width:min(92vw,420px);display:flex;flex-direction:column;gap:10px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:20px;padding:14px;backdrop-filter:blur(6px);animation:inUp .5s .08s var(--ease) both}
 .authcard .choice{flex-direction:row;justify-content:center;gap:10px;padding:14px;border-radius:14px}
 .authcard .choice svg{width:22px;height:22px}.authcard .choice b{font-size:18px}.authcard .choice small{opacity:.8;font-size:12px}
-.authcard .choice.primary{box-shadow:0 4px 0 #9a7a00}
+.authcard .choice.primary{box-shadow:0 4px 0 #0366b8}
 .authcard .choice.bio{border-color:#7fb0ff;color:#cfe1ff}.authcard .choice.bio svg{width:26px;height:26px}
 .adminbtn{display:inline-flex;align-items:center;gap:8px;background:#1c1d1f;color:#e9e9e4;border:1px solid #4a4d53;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 #0008;transition:transform .12s}
 .adminbtn svg{width:20px;height:20px;color:var(--taxi)}.adminbtn:active{transform:translateY(2px)}
@@ -599,7 +599,7 @@ img.av,img.bigav{background:#2b2d31}
 .bugintro{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
 .bugico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bad);color:#fff;font-weight:900;flex:none}
 .msgrow.bug.done{opacity:.6}.msgrow.bug.done .bugico{background:var(--ok)}
-.widgetprev{display:flex;gap:10px;align-items:center;background:#2b2d31;color:#fff;border-radius:18px;padding:12px;margin-bottom:10px}
+.widgetprev{display:flex;gap:10px;align-items:center;background:#0d3159;color:#fff;border-radius:18px;padding:12px;margin-bottom:10px}
 .widgetprev img{width:44px;height:44px;border-radius:10px}.widgetprev div{display:flex;flex-direction:column}.widgetprev b{color:var(--taxi)}.widgetprev span{font-size:13px;opacity:.85}
 #app::after{content:attr(data-ref);position:fixed;bottom:2px;inset-inline-start:6px;font:9px/1 monospace;color:var(--muted);opacity:.55;pointer-events:none;z-index:4;direction:ltr}
 /* streak */
@@ -613,7 +613,7 @@ img.av,img.bigav{background:#2b2d31}
 .gempop{animation:gempop .85s var(--ease)}
 @keyframes gempop{0%{transform:scale(1)}25%{transform:scale(1.35) rotate(-8deg)}50%{transform:scale(1.15) rotate(6deg)}75%{transform:scale(1.25) rotate(-3deg)}100%{transform:scale(1)}}
 .gempop b{animation:gemglow .85s var(--ease)}
-@keyframes gemglow{0%,100%{color:inherit;text-shadow:none}40%{color:#f6c400;text-shadow:0 0 10px #f6c400aa}}
+@keyframes gemglow{0%,100%{color:inherit;text-shadow:none}40%{color:#0588f0;text-shadow:0 0 10px #0588f0aa}}
 @keyframes flameIn{0%{transform:scale(.2) translateY(40px);opacity:0}70%{transform:scale(1.1)}100%{transform:none;opacity:1}}
 @keyframes flicker{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.04,0.97) rotate(-1.5deg)}60%{transform:scale(.98,1.03) rotate(1.5deg)}}
 .snum{font-family:"Arial Black",var(--f-disp);font-size:96px;font-weight:900;line-height:1;background:linear-gradient(#ff5a6e,#ff0a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -649,7 +649,7 @@ img.av,img.bigav{background:#2b2d31}
 .bxart.pop svg{animation:numBump .5s var(--ease)}.bxart .lid{transition:transform .4s var(--ease)}
 .bxprize{display:flex;flex-direction:column;align-items:center;gap:6px;animation:flameIn .6s var(--ease) both}
 .bxprize b{font-size:56px;font-weight:900;color:var(--taxi);line-height:1}.bxprize span{font-size:20px;font-weight:700}.bxprize small{color:#cfd2d6}.bxprize .btn{min-width:200px;margin-top:8px}
-.pracbtn{width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;text-align:start;background:linear-gradient(135deg,#2b2d31,#3a3d44);color:#fff;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #15161a;transition:transform .12s}
+.pracbtn{width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;text-align:start;background:linear-gradient(135deg,#0d3159,#17467a);color:#fff;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #15161a;transition:transform .12s}
 .pracbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #15161a}.pracbtn .pi{width:44px;height:44px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;flex:none}
 .pracbtn b{display:block;color:var(--taxi);font-size:16px}.pracbtn small{color:#cfd2d6;font-size:12.5px}.pracbtn.sm{margin:0 0 10px;padding:10px}
 .prac{min-height:100vh;background:var(--bg);padding:14px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px));max-width:680px;margin:0 auto}
@@ -697,7 +697,7 @@ img.av,img.bigav{background:#2b2d31}
 .lmq{display:flex;flex-direction:column;gap:6px}.lmq small{color:var(--muted);font-weight:700}.lmq .seg{display:flex;flex-direction:column;gap:6px}
 .lmq .seg button{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:9px;text-align:start;font-weight:600}.lmopt.sm{padding:7px 8px}.lmopt.sm .lmflag{width:33px;height:22px}.lmopt.sm .lmname{font-size:13.5px}
 .lmq .seg button.on{border-color:var(--sel);background:var(--sel-bg);color:var(--sel)}
-.mtbusy{position:fixed;bottom:14px;inset-inline-start:14px;z-index:50;background:#2b2d31;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0005}
+.mtbusy{position:fixed;bottom:14px;inset-inline-start:14px;z-index:50;background:#0d3159;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px #0005}
 .mtbusy i{width:14px;height:14px;border-radius:50%;border:2px solid var(--taxi);border-top-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .L-ar.mtp{opacity:.85}
@@ -720,7 +720,7 @@ em.beta{font-style:normal;background:#e2453c;color:#fff;border-radius:999px;padd
 .lic:hover .veh svg,.lic.peek .veh svg{transform:translateX(-6px) rotate(-2deg)}
 html[dir=ltr] .lic:hover .veh svg,html[dir=ltr] .lic.peek .veh svg{transform:translateX(6px) rotate(2deg)}
 .lic:not(.soon){animation:inUp .45s var(--ease) both,glowTaxi 2.6s ease-in-out 1s infinite}
-@keyframes glowTaxi{0%,100%{box-shadow:0 6px 0 color-mix(in srgb,var(--c2) 70%,#000),0 12px 24px #0005}50%{box-shadow:0 6px 0 color-mix(in srgb,var(--c2) 70%,#000),0 12px 34px #f6c40088}}
+@keyframes glowTaxi{0%,100%{box-shadow:0 6px 0 color-mix(in srgb,var(--c2) 70%,#000),0 12px 24px #0005}50%{box-shadow:0 6px 0 color-mix(in srgb,var(--c2) 70%,#000),0 12px 34px #0588f088}}
 .lic:not(.soon) .go{animation:goPulse 1.8s ease-in-out infinite}
 @keyframes goPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 /* hover and press animation for buttons and list rows */
@@ -739,7 +739,7 @@ html[dir=ltr] .lic:hover .veh svg,html[dir=ltr] .lic.peek .veh svg{transform:tra
 .pwinfo{background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px}.pwinfo small{color:var(--muted)}.pwinfo b{font-family:monospace;font-size:16px;color:var(--sel)}
 .frdtop{position:relative}.frdtop .dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#e2453c;border:2px solid var(--road)}
 .tgtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.sqbtn{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:linear-gradient(135deg,#2b2d31,#3a3d44);color:#fff;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #15161a;transition:transform .12s}
+.sqbtn{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:linear-gradient(135deg,#0d3159,#17467a);color:#fff;border:0;border-radius:16px;padding:14px;box-shadow:0 4px 0 #15161a;transition:transform .12s}
 .sqbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #15161a}
 .sqbtn .pi{width:44px;height:44px;border-radius:12px;background:#ffffff14;display:grid;place-items:center;font-size:22px;flex:none}
 .sqbtn b{color:var(--taxi);font-size:14px;line-height:1.3}
@@ -758,13 +758,13 @@ html[dir=ltr] .lic:hover .veh svg,html[dir=ltr] .lic.peek .veh svg{transform:tra
 .langmenu.closing{animation:inFade .2s reverse both}.langmenu.closing .lmin{animation:sheetUp .22s reverse both}
 .qnav{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 10px;margin:4px 0 2px;scrollbar-width:thin;direction:ltr}
 .qnav .qn{flex:none;width:36px;height:36px;border-radius:10px;border:2px solid transparent;background:#1c1d1f;color:#fff;font:800 14px var(--f-nl);display:grid;place-items:center;padding:0;box-shadow:0 2px 0 #000a;transition:transform .15s var(--ease),background .2s}
-.qnav .qn.ans{background:var(--taxi);color:var(--taxi-ink);box-shadow:0 2px 0 #9a7a00}
+.qnav .qn.ans{background:var(--taxi);color:var(--taxi-ink);box-shadow:0 2px 0 #0366b8}
 .qnav .qn.cur{border-color:var(--sel);transform:translateY(-2px) scale(1.08);box-shadow:0 0 0 3px color-mix(in srgb,var(--sel) 35%,transparent)}
 .qnav.wrapnav{flex-wrap:wrap;overflow:visible;justify-content:center}
 #prev{flex:0 0 auto;min-width:96px}
 .charopt.vip{border-color:#d4a300;background:linear-gradient(160deg,#fff6cf,#f3d36b);color:#1c1d1f}
 .charopt.vip img{box-shadow:0 0 0 3px #d4a300,0 4px 12px #d4a30088}
-.charopt .viptag{position:absolute;top:4px;inset-inline-end:4px;font:900 10px var(--f-nl);font-style:normal;background:#1c1d1f;color:#f6c400;border-radius:6px;padding:1px 5px}
+.charopt .viptag{position:absolute;top:4px;inset-inline-end:4px;font:900 10px var(--f-nl);font-style:normal;background:#1c1d1f;color:#0588f0;border-radius:6px;padding:1px 5px}
 .charopt.locked img{filter:grayscale(.6) brightness(.85)}.charopt.locked::after{content:"🔒";position:absolute;top:4px;inset-inline-start:6px;font-size:13px}
 </style>
 
@@ -776,7 +776,7 @@ html[dir=ltr] .lic:hover .veh svg,html[dir=ltr] .lic.peek .veh svg{transform:tra
 /* ---------- logo ---------- */
 // Taim Theorie: the "T" is a taxi roof sign (top bar) over a road (stem) that runs to a checkered finish
 function emblem(cx, top, s, opt={}){
-  const C=Object.assign({bar:'#f6c400',barText:'#1c1d20',road:'#1c1d20',dash:'#f6c400',edge:'#f3f3f0',c1:'#f6c400',c2:'#2b2d31',word:'TAIM'},opt);
+  const C=Object.assign({bar:'#0588f0',barText:'#ffffff',road:'#0a2444',dash:'#0588f0',edge:'#eef5fd',c1:'#0588f0',c2:'#0d3159',word:'TAIM'},opt);
   const Y=C.bar, K=C.barText, D=C.c2, W=C.edge;
   const bw=150*s, bh=46*s, rw0=34*s, rw1=96*s, rh=118*s, y1=top+bh, y2=y1+rh;
   let o=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${bh}" rx="${12*s}" fill="${Y}"/>`
@@ -790,7 +790,7 @@ function emblem(cx, top, s, opt={}){
   return o;
 }
 function logoSvg(){
-  const Y='#f6c400', D='#2b2d31';
+  const Y='#0588f0', D='#0d3159';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" rx="0" fill="${D}"/>
   <rect x="10" y="10" width="380" height="280" rx="22" fill="none" stroke="${Y}" stroke-opacity=".35" stroke-width="2"/>
   ${emblem(200,24,0.84)}
@@ -798,7 +798,7 @@ function logoSvg(){
   <text x="200" y="276" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" letter-spacing="6.5" text-anchor="middle" fill="#e9e9e4">RIJBEWIJS · TAXI · NL</text></svg>`;
 }
 function markSvg(){
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f6c400"/>${emblem(50,13,0.46,{bar:'#2b2d31',barText:'#f6c400',road:'#2b2d31',dash:'#f6c400',edge:'#ffffff',c1:'#ffffff',c2:'#2b2d31'})}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0588f0"/>${emblem(50,13,0.46,{bar:'#0d3159',barText:'#0588f0',road:'#0d3159',dash:'#0588f0',edge:'#ffffff',c1:'#ffffff',c2:'#0d3159'})}</svg>`;
 }
 function makeLogo(){ return logoSvg(); }
 const LOGO = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(makeLogo());
@@ -806,7 +806,7 @@ const MARK = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markSvg());
 
 /* ---------- topic illustrations (same style as the logo) ---------- */
 const TOPICS = (function(){
-  const Y='#f6c400', D='#2b2d31', K='#1c1d20', W='#f3f3f0', R='#e0483e', G='#4cc985', L='#a7aab0', M='#45484f';
+  const Y='#0588f0', D='#0d3159', K='#0a2444', W='#f3f3f0', R='#e0483e', G='#4cc985', L='#a7aab0', M='#45484f';
   const AR="'IBM Plex Sans Arabic','Noto Sans Arabic','Noto Naskh Arabic',Tahoma,Arial,sans-serif", NL="Inter,Arial,Helvetica,sans-serif";
   const wheel=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K}"/><circle cx="${cx}" cy="${cy}" r="${r*.5}" fill="${L}"/>`;
   const T = {
@@ -1702,16 +1702,16 @@ const VEH={
   HT:`<path d="M14 6v38M20 6v38" stroke="${W}" stroke-width="3"/><path d="M14 40h-10" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/><path d="M4 30h14" stroke="${W}" stroke-width="3.5" stroke-linecap="round"/><path d="M24 16h20l6 14h14c3 0 5 2 5 5v8H24z" fill="${W}"/><path d="M28 18h14l4 10H28z" fill="#0004"/><circle cx="32" cy="45" r="6" fill="#1b1c20" stroke="${W}" stroke-width="2.5"/><circle cx="60" cy="45" r="6" fill="#1b1c20" stroke="${W}" stroke-width="2.5"/>`,
 };
 const LICENSES=[
-  {k:'taxi', code:'TX', ar:'تيم تاكسي', sub:'Chauffeurskaart · Taxi', nl:'Taim Taxi', c1:'#f6c400', c2:'#d39e00', on:true},
-  {k:'B', code:'B', ar:'رخصة السيارة', sub:'Rijbewijs B · Auto', c1:'#2f80ed', c2:'#1b5cbf'},
-  {k:'A', code:'A', ar:'رخصة الدراجة النارية', sub:'Rijbewijs A · Motor', c1:'#e2453c', c2:'#b02a22'},
-  {k:'AM', code:'AM', ar:'رخصة السكوتر', sub:'Rijbewijs AM · Bromfiets/Scooter', c1:'#f08a24', c2:'#c96a0c'},
-  {k:'BE', code:'BE', ar:'سيارة مع مقطورة', sub:'Rijbewijs BE · Aanhanger', c1:'#16a3a3', c2:'#0d7a7a'},
-  {k:'C', code:'C', ar:'رخصة الشاحنة', sub:'Rijbewijs C · Vrachtwagen', c1:'#2fa36b', c2:'#1d774c'},
-  {k:'CE', code:'CE', ar:'شاحنة مع مقطورة', sub:'Rijbewijs CE · Trekker-oplegger', c1:'#6c8a1f', c2:'#4d6513'},
-  {k:'D', code:'D', ar:'رخصة الباص', sub:'Rijbewijs D · Bus', c1:'#8a5cf0', c2:'#6438c9'},
-  {k:'T', code:'T', ar:'رخصة الجرّار', sub:'Rijbewijs T · Trekker', c1:'#a0672a', c2:'#7a4b18'},
-  {k:'HT', code:'HT', ar:'الرافعة الشوكية', sub:'Heftruck · Certificaat', c1:'#d6457f', c2:'#a82a5e'},
+  {k:'taxi', code:'TX', ar:'تيم تاكسي', sub:'Chauffeurskaart · Taxi', nl:'Taim Taxi', c1:'#0588f0', c2:'#0366b8', on:true},
+  {k:'B', code:'B', ar:'رخصة السيارة', sub:'Rijbewijs B · Auto', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'A', code:'A', ar:'رخصة الدراجة النارية', sub:'Rijbewijs A · Motor', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'AM', code:'AM', ar:'رخصة السكوتر', sub:'Rijbewijs AM · Bromfiets/Scooter', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'BE', code:'BE', ar:'سيارة مع مقطورة', sub:'Rijbewijs BE · Aanhanger', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'C', code:'C', ar:'رخصة الشاحنة', sub:'Rijbewijs C · Vrachtwagen', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'CE', code:'CE', ar:'شاحنة مع مقطورة', sub:'Rijbewijs CE · Trekker-oplegger', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'D', code:'D', ar:'رخصة الباص', sub:'Rijbewijs D · Bus', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'T', code:'T', ar:'رخصة الجرّار', sub:'Rijbewijs T · Trekker', c1:'#3a78b5', c2:'#255a8f'},
+  {k:'HT', code:'HT', ar:'الرافعة الشوكية', sub:'Heftruck · Certificaat', c1:'#3a78b5', c2:'#255a8f'},
 ];
 const vehSvg=k=>`<svg viewBox="0 0 84 52" aria-hidden="true">${VEH[k]||VEH.B}</svg>`;
 function hubScreen(){

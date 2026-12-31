@@ -3672,8 +3672,11 @@ const st=document.createElement('style'); st.textContent=`
 .bot .eyes i:first-child{left:32%}.bot .eyes i:last-child{right:32%}
 .bot .eyes.happy i{height:13%;top:40%;width:17%;background:none;border:.07em solid var(--taxi-ink,#fff);border-bottom:0;border-radius:.2em .2em 0 0}
 .bot .eyes.happy i:first-child{left:26%}.bot .eyes.happy i:last-child{right:26%}
-#gbot{position:fixed;top:14px;inset-inline-start:14px;z-index:40}
-body:has(.bot,.licchip,.splashing) #gbot{display:none}
+#gbrand{position:fixed;top:12px;inset-inline-start:14px;z-index:40;display:flex;align-items:center;gap:10px;pointer-events:none}
+#gbrand b{font:800 20px var(--f-disp,inherit);color:var(--taxi)}
+body:has(.hubhead,.bar) #gbrand,body.splashing #gbrand{display:none}
+body:has(#gbrand:not([hidden])) .auth2 .licchip{margin-top:60px}
+.bar .verbadge{margin-inline-start:8px}
 #introov{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer}
 #introov svg.lg{width:min(58vmin,330px);height:auto;overflow:visible}
 #introov .nm{display:flex;direction:ltr;font:900 clamp(22px,6vmin,40px) 'Arial Black',Arial,sans-serif;letter-spacing:.14em;color:var(--taxi);height:1.4em}
@@ -3689,7 +3692,8 @@ const botHTML='<span class="eyes"><i></i><i></i></span>';
 function dress(){
   document.querySelectorAll('img.mark, .hubhead>img').forEach(im=>{
     const r=im.getBoundingClientRect(), b=document.createElement('span'); b.className='bot'; b.style.setProperty('--s',(r.width||34)+'px'); b.setAttribute('aria-hidden','true'); b.innerHTML=botHTML; im.replaceWith(b); });
-  if(!document.getElementById('gbot')){ const g=document.createElement('span'); g.id='gbot'; g.className='bot'; g.style.setProperty('--s','38px'); g.innerHTML=botHTML; g.setAttribute('aria-hidden','true'); document.body.append(g); }
+  if(!document.getElementById('gbrand')){ const g=document.createElement('div'); g.id='gbrand'; g.innerHTML='<span class="bot" style="--s:40px" aria-hidden="true">'+botHTML+'</span><b>تيم تيوري</b><span class="verbadge" dir="ltr"><span data-notr>v'+APP_VER+'</span><em>'+APP_STAGE+'</em></span>'; document.body.append(g); }
+  document.querySelectorAll('.bar .in h1').forEach(h=>{ if(!h.parentElement.querySelector('.verbadge')){ const vb=document.createElement('span'); vb.className='verbadge'; vb.setAttribute('dir','ltr'); vb.innerHTML='<span data-notr>v'+APP_VER+'</span>'; h.after(vb); } });
 }
 new MutationObserver(dress).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 dress();
@@ -3742,14 +3746,14 @@ window.playIntro=function(){
     A(svg,[{opacity:1,scale:1},{opacity:0,scale:.55}],0,420,'ease-in'); A(nm,[{opacity:1},{opacity:0}],0,300);
   },2900));
   T.push(setTimeout(()=>{
-    const tg=(document.querySelector('.bot:not(#gbot)')||document.getElementById('gbot')); const g=document.getElementById('gbot'); if(g) g.style.display='block';
+    const g=document.getElementById('gbrand'); const tg=document.querySelector('.hubhead .bot,.bar .bot')||g.querySelector('.bot'); if(!document.querySelector('.hubhead .bot,.bar .bot')&&g) g.style.setProperty('display','flex','important');
     const r=tg.getBoundingClientRect(); const S=parseFloat(fly.style.width), x=parseFloat(fly.style.left), y=parseFloat(fly.style.top), k=r.width/S;
     ov.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards',easing:'ease-out'});
     const dx=r.left+r.width/2-(x+S/2), dy=r.top+r.height/2-(y+S/2);
     fly.animate([{transform:'none',borderRadius:S*.22+'px'},{transform:`translate(${dx*.35}px,${dy*.35-40}px) scale(${1+(k-1)*.4})`,borderRadius:S*.35+'px',offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${k})`,borderRadius:'50%'}],{duration:850,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
     fly.querySelector('svg').animate([{opacity:1},{opacity:0}],{duration:500,delay:300,fill:'forwards'});
     fly.querySelector('.eyes').animate([{opacity:0},{opacity:1}],{duration:400,delay:450,fill:'forwards'});
-    if(g) g.style.display='';
+    if(g) g.style.removeProperty('display');
     T.push(setTimeout(finish,900));
   },3500));
   ov.onclick=finish;

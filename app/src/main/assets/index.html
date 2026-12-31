@@ -3662,10 +3662,104 @@ document.addEventListener('pointerdown',e=>{ const el=e.target.closest('.btn,.ch
   if(el.classList.contains('lic')&&el.classList.contains('soon')){ document.querySelectorAll('.lic.peek').forEach(x=>x!==el&&x.classList.remove('peek')); el.classList.add('peek'); clearTimeout(el._pk); el._pk=setTimeout(()=>el.classList.remove('peek'),1600); }
 },{passive:true});
 window.__dbg=c=>eval(c);   // used by the automatic tests
+/* ---------- opening logo motion + the little round mascot with moving eyes (same idea as MBG BUILDER) ---------- */
+(function(){
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, NS='http://www.w3.org/2000/svg';
+const st=document.createElement('style'); st.textContent=`
+.bot{display:inline-block;position:relative;flex:none;border-radius:50%;background:var(--taxi);box-shadow:inset 0 .09em 0 #ffffff55,inset 0 -.12em 0 #0003,0 6px 16px #0005;font-size:var(--s,34px);width:1em;height:1em;vertical-align:middle}
+.bot .eyes{position:absolute;inset:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.bot .eyes i{position:absolute;top:35%;width:12%;height:27%;border-radius:.1em;background:var(--taxi-ink,#fff);transition:height .18s,top .18s}
+.bot .eyes i:first-child{left:32%}.bot .eyes i:last-child{right:32%}
+.bot .eyes.happy i{height:13%;top:40%;width:17%;background:none;border:.07em solid var(--taxi-ink,#fff);border-bottom:0;border-radius:.2em .2em 0 0}
+.bot .eyes.happy i:first-child{left:26%}.bot .eyes.happy i:last-child{right:26%}
+#gbot{position:fixed;top:14px;inset-inline-start:14px;z-index:40}
+body:has(.bot,.licchip,.splashing) #gbot{display:none}
+#introov{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer}
+#introov svg.lg{width:min(58vmin,330px);height:auto;overflow:visible}
+#introov .nm{display:flex;direction:ltr;font:900 clamp(22px,6vmin,40px) 'Arial Black',Arial,sans-serif;letter-spacing:.14em;color:var(--taxi);height:1.4em}
+#introov .nm span{display:inline-block;opacity:0;white-space:pre}
+#introfly{position:fixed;z-index:10000;left:0;top:0;pointer-events:none;background:var(--taxi);overflow:hidden}
+#introfly svg{position:absolute;inset:0;width:100%;height:100%}
+#introfly .eyes{position:absolute;inset:0;opacity:0}
+#introfly .eyes i{position:absolute;top:35%;width:12%;height:27%;border-radius:.1em;background:var(--taxi-ink,#fff)}
+#introfly .eyes i:first-child{left:32%}#introfly .eyes i:last-child{right:32%}`;
+document.head.append(st);
+const botHTML='<span class="eyes"><i></i><i></i></span>';
+// every small logo square in the app becomes the round mascot
+function dress(){
+  document.querySelectorAll('img.mark, .hubhead>img').forEach(im=>{
+    const r=im.getBoundingClientRect(), b=document.createElement('span'); b.className='bot'; b.style.setProperty('--s',(r.width||34)+'px'); b.setAttribute('aria-hidden','true'); b.innerHTML=botHTML; im.replaceWith(b); });
+  if(!document.getElementById('gbot')){ const g=document.createElement('span'); g.id='gbot'; g.className='bot'; g.style.setProperty('--s','38px'); g.innerHTML=botHTML; g.setAttribute('aria-hidden','true'); document.body.append(g); }
+}
+new MutationObserver(dress).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+dress();
+// eyes: mostly look toward the program name and version, sometimes blink, glance up or smile
+function look(b,eyes){ const t=b.parentElement&&b.parentElement.querySelector('h1,.title,b'); let dx=-1;
+  if(t){ const a=b.getBoundingClientRect(), c=t.getBoundingClientRect(); dx=(c.left+c.width/2)<(a.left+a.width/2)?-1:1; }
+  return `translate(${dx*.1}em,0)`; }
+function mood(){
+  document.querySelectorAll('.bot').forEach(b=>{ const eyes=b.querySelector('.eyes'); if(!eyes||calm) return;
+    const r=Math.random(); eyes.classList.remove('happy'); eyes.style.transform=look(b,eyes);
+    if(r<.25){ for(const i of eyes.children) i.animate([{scale:'1 1'},{scale:'1 .1'},{scale:'1 1'}],{duration:220}); }
+    else if(r<.4) eyes.style.transform='translate(0,-.08em)';
+    else if(r<.5) eyes.classList.add('happy'); });
+  setTimeout(mood,1200+Math.random()*1500);
+}
+mood();
+// opening: a line draws the logo, the logo turns into a square, flies to the corner and becomes the round mascot
+window.playIntro=function(){
+  if(calm) return; document.getElementById('introov')?.remove();
+  const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  const acc=v('--taxi')||'#0588f0', ink=v('--taxi-ink')||'#fff', road=v('--road')||'#0d3159', bg=v('--bg')||'#eef5fd';
+  const ov=document.createElement('div'); ov.id='introov';
+  const inner=emblem(200,6,.84,{bar:acc,barText:ink,road:road,dash:acc,edge:'#ffffff',c1:acc,c2:road,word:'TAIM'});
+  ov.innerHTML=`<svg class="lg" viewBox="60 0 280 190" role="img" aria-label="Taim Theorie">${inner}</svg><div class="nm"></div>`;
+  const svg=ov.querySelector('svg'), nm=ov.querySelector('.nm');
+  const A=(n,kf,delay,dur,ease='cubic-bezier(.2,.8,.2,1)')=>n.animate(kf,{delay,duration:dur,easing:ease,fill:'both'});
+  document.body.append(ov);
+  // 1) one line draws across, then the logo is drawn by lines and filled in
+  const line=document.createElementNS(NS,'path'); line.setAttribute('d','M100 60H300'); line.setAttribute('stroke',acc); line.setAttribute('stroke-width','4'); line.setAttribute('stroke-linecap','round'); line.setAttribute('fill','none'); line.setAttribute('pathLength','1'); line.setAttribute('stroke-dasharray','1'); svg.append(line);
+  A(line,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1,offset:.6},{opacity:0}],0,750);
+  [...svg.children].filter(n=>n!==line).forEach((n,i)=>{
+    const fill=n.getAttribute('fill'), strk=n.getAttribute('stroke');
+    if(n.tagName==='text'){ A(n,[{opacity:0},{opacity:1}],1900,400); return; }
+    n.setAttribute('pathLength','1');
+    if(strk&&!fill){ n.setAttribute('stroke-dasharray','1'); A(n,[{strokeDashoffset:1,opacity:0},{opacity:1,offset:.1},{strokeDashoffset:0,opacity:1}],500+i*55,650,'ease-in-out'); return; }
+    n.setAttribute('stroke',fill||acc); n.setAttribute('stroke-width','1.6'); n.setAttribute('stroke-dasharray','1'); n.setAttribute('fill-opacity','0');
+    A(n,[{strokeDashoffset:1,opacity:0},{opacity:1,offset:.1},{strokeDashoffset:0,opacity:1}],500+i*55,650,'ease-in-out');
+    n.animate([{fillOpacity:0},{fillOpacity:1}],{delay:1500+i*30,duration:420,fill:'forwards'});
+    n.animate([{strokeWidth:1.6},{strokeWidth:0}],{delay:1700+i*30,duration:300,fill:'forwards'}); });
+  [...'THEORIE'].forEach((c,i)=>{ const s=document.createElement('span'); s.textContent=c; nm.append(s); A(s,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],2000+i*60,420); });
+  // 2) the logo shrinks into a square tile, which flies to the corner and turns round with moving eyes
+  const fly=document.createElement('div'); fly.id='introfly';
+  fly.innerHTML=markSvg().replace('<svg ','<svg preserveAspectRatio="none" ')+botHTML;
+  let ended=false, T=[];
+  const finish=()=>{ if(ended) return; ended=true; T.forEach(clearTimeout); fly.remove(); ov.remove(); };
+  T.push(setTimeout(()=>{
+    const S=Math.min(innerWidth,innerHeight)*.3, cx=innerWidth/2, cy=innerHeight/2-20;
+    Object.assign(fly.style,{width:S+'px',height:S+'px',borderRadius:S*.22+'px',left:(cx-S/2)+'px',top:(cy-S/2)+'px'}); document.body.append(fly);
+    A(fly,[{opacity:0,scale:.5},{opacity:1,scale:1.06,offset:.7},{opacity:1,scale:1}],0,480,'cubic-bezier(.3,1.5,.5,1)');
+    A(svg,[{opacity:1,scale:1},{opacity:0,scale:.55}],0,420,'ease-in'); A(nm,[{opacity:1},{opacity:0}],0,300);
+  },2900));
+  T.push(setTimeout(()=>{
+    const tg=(document.querySelector('.bot:not(#gbot)')||document.getElementById('gbot')); const g=document.getElementById('gbot'); if(g) g.style.display='block';
+    const r=tg.getBoundingClientRect(); const S=parseFloat(fly.style.width), x=parseFloat(fly.style.left), y=parseFloat(fly.style.top), k=r.width/S;
+    ov.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards',easing:'ease-out'});
+    const dx=r.left+r.width/2-(x+S/2), dy=r.top+r.height/2-(y+S/2);
+    fly.animate([{transform:'none',borderRadius:S*.22+'px'},{transform:`translate(${dx*.35}px,${dy*.35-40}px) scale(${1+(k-1)*.4})`,borderRadius:S*.35+'px',offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${k})`,borderRadius:'50%'}],{duration:850,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+    fly.querySelector('svg').animate([{opacity:1},{opacity:0}],{duration:500,delay:300,fill:'forwards'});
+    fly.querySelector('.eyes').animate([{opacity:0},{opacity:1}],{duration:400,delay:450,fill:'forwards'});
+    if(g) g.style.display='';
+    T.push(setTimeout(finish,900));
+  },3500));
+  ov.onclick=finish;
+};
+})();
 /* ---------- boot ---------- */
 new MutationObserver(()=>{ const r=screenRef(); if(app.dataset.ref!==r) app.dataset.ref=r; }).observe(app,{childList:true});
 buildQuizzes(); applyLangAttrs(); applyTheme();
 app.innerHTML=`<div class="splash"><img class="biglogo" src="${LOGO}" alt="تيم تيوري"></div>`;
+if(!navigator.webdriver||location.hash==='#intro') playIntro();
 Backend.load().then(async()=>{
   countVisit();
   checkForUpdate(); setInterval(checkForUpdate,300000);

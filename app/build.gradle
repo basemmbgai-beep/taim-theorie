@@ -6,8 +6,8 @@ android {
         applicationId "nl.taxiquiz.app"
         minSdk 21
         targetSdk 34
-        versionCode 28
-        versionName "1.008"
+        versionCode 29
+        versionName "1.009"
     }
     // a fixed signing key committed at app/debug.keystore, used for every build (local and CI) so
     // every release is signed identically and installs as an UPDATE over the previous one, instead

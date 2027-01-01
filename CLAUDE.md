@@ -14,3 +14,11 @@ The owner does not want to do anything by hand in this project. Claude does the 
 When the owner says "ارفع الملف" (upload the file) or similar, it means: take this project's program file(s), i.e. the latest version they attached or that was just edited, and push it to `main` of **this repository only**, the one the session is working in. Never change or push to any other repository unless the owner names it explicitly.
 
 لما صاحب المشروع يقول «ارفع الملف»: ارفع ملف البرنامج تبع هالمستودع بس على `main`، وما تلمس أي مستودع تاني إلا إذا سمّاه.
+
+## حركة اللوغو (ثابتة بكل تحديث)
+
+صاحب المشروع طلب أن تبقى هذه الحركة بكل نسخة جديدة: عند فتح البرنامج يرتسم لوغو البرنامج الأصلي بالخطوط، يصير دويرة بعيون، يطلع لفوق، وكل فترة يتحول لدويرة ويرجع.
+
+- الكود هو `<script id="mbg-logo-anim">` في آخر ملف الواجهة (وفي Taim Theorie أيضاً كود الدويرة `.bot`). لا تحذفه ولا تبدّل اللوغو أو شكل الحركة إلا إذا طلب هو.
+- إذا أرفق صاحب المشروع ملف واجهة أقدم بدون هذا الكود، انقل الكود إليه قبل الرفع.
+- قبل أي رفع أو بناء نسخة تأكد: `grep -c 'id="mbg-logo-anim"' <ملف الواجهة>` لازم يرجع 1.
